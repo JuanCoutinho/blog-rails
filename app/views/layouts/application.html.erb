@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"> <%# Adicionado lang para acessibilidade %>
+  <head>
+    <title><%= content_for(:title) || "Blog" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Blog">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <%# 
+    CLASSES ADICIONADAS AO BODY:
+    - min-h-screen:  Garante que o corpo ocupe no mínimo 100% da altura da tela.
+    - flex flex-col: Cria um layout de coluna flexível (essencial para o sticky footer).
+    - bg-gray-50:    Cor de fundo "base" (clara).
+    - text-gray-800: Cor de texto "base" (escura).
+    - font-sans:     Define a fonte padrão (que virá do seu tailwind.config.js).
+    - antialiased:   Suaviza a renderização da fonte.
+    - dark:bg-gray-900: Cor de fundo no modo escuro.
+    - dark:text-gray-200: Cor de texto no modo escuro.
+  %>
+  <body class="min-h-screen flex flex-col bg-gray-50 text-gray-800 font-sans antialiased dark:bg-gray-900 dark:text-gray-200">
+    
+    <%# Seu Navbar (provavelmente com 'fixed' ou 'sticky' dentro dele) %>
+    <%= render "shared/navbar" %>
+
+    <%# 
+      CLASSES MODIFICADAS NO MAIN:
+      - flex-grow:   Faz esta tag "crescer" e ocupar todo o espaço disponível, 
+                     empurrando o footer para baixo.
+      - container...: Mantido como estava. O 'mt-28' deve ser para 
+                      desviar do seu navbar fixo, o que está correto.
+    %>
+    <main class="container mx-auto mt-28 flex-grow px-5">
+      <%= yield %>
+    </main>
+
+    <%# 
+      FOOTER ADICIONADO:
+      - Um rodapé simples para fechar o layout profissional.
+      - 'mt-16': Dá um espaço entre o conteúdo principal e o rodapé.
+      - 'py-8': Espaçamento interno vertical.
+      - 'border-t': Uma linha sutil no topo.
+    %>
+    <footer class="mt-16 py-8 border-t border-gray-200 dark:border-gray-700">
+      <div class="container mx-auto px-5 text-center text-sm text-gray-500">
+        <%# Este texto deve vir do seu 'siteConfig.js' (como falamos antes) %>
+        © <%= Time.now.year %> Nome da Empresa. Todos os direitos reservados.
+      </div>
+    </footer>
+
+  </body>
+</html>
